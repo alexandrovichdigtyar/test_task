@@ -1,0 +1,27 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Task {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  status      String   @default("backlog")
+  priority    Int      @default(2)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  parentId String?
+  parent   Task?  @relation("SubTasks", fields: [parentId], references: [id])
+  subtasks Task[] @relation("SubTasks")
+
+  @@index([status])
+  @@index([priority])
+  @@index([parentId])
+  @@index([createdAt])
+}

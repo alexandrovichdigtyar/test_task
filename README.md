@@ -15,7 +15,13 @@ npm install        # installs root, server, and client dependencies
 npm run dev        # creates DB on first run, starts server (:3001) and client (:3000)
 ```
 
-For AI features, add your `OPENAI_API_KEY` to `server/.env`. CRUD works without it.
+After first run, edit `server/.env` and replace the placeholder with your OpenAI API key:
+
+```
+OPENAI_API_KEY=sk-your-real-key-here
+```
+
+CRUD works without a key. AI features require a valid key. The `.env.example` is at `server/.env.example`.
 
 ## AI Agents
 
